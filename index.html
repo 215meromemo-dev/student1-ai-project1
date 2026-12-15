@@ -148,7 +148,10 @@
         <button class="quiz-opt" type="button" data-correct="false">لأنه لا يخطئ أبداً في الأسماء والتواريخ</button>
       </div>
 
-      <button id="checkQuizBtn" class="btn primary" type="button">تحقق من إجاباتي</button>
+      <div class="quiz-actions">
+        <button id="checkQuizBtn" class="btn primary" type="button">تحقق من إجاباتي</button>
+        <button id="resetQuizBtn" class="btn ghost" type="button">إعادة المحاولة ↻</button>
+      </div>
       <div id="quizResult" class="quiz-result"></div>
     </section>
   </main>
@@ -156,6 +159,49 @@
   <footer>
     إعداد: مروان أحمد • المشروع الرابع: التحقق من المعلومات في الأبحاث المدرسية
   </footer>
+
+  <!-- زر ونافذة المساعد الذكي -->
+  <button id="aiChatToggle" class="ai-chat-fab" type="button" aria-label="افتح المساعد الذكي">
+    <span class="ai-fab-icon">🤖</span>
+    <span class="ai-fab-text">اسأل المساعد الذكي</span>
+  </button>
+
+  <aside id="aiChatWindow" class="ai-chat-window hidden" aria-live="polite">
+    <div class="ai-chat-header">
+      <div class="ai-chat-title">
+        <span class="ai-status-dot"></span>
+        <div>
+          <strong>مساعد المشروع الذكي</strong>
+          <small>اسألني عن أي جزء مش مفهوم في الموقع</small>
+        </div>
+      </div>
+      <button id="aiChatClose" class="ai-chat-close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div id="aiChatMessages" class="ai-chat-messages">
+      <div class="chat-msg bot">
+        أهلاً بك! 👋 أنا مساعدك الذكي لشرح المشروع الرابع. اسألني أي سؤال عن كيفية توليد الذكاء الاصطناعي للنصوص أو أسباب الهلوسة، أو اختر من الأسئلة السريعة بالأسفل:
+      </div>
+    </div>
+
+    <div class="ai-quick-questions" id="aiQuickQuestions">
+      <button type="button" class="quick-q-btn" data-q="يعني إيه Token؟">ما هو الـ Token؟</button>
+      <button type="button" class="quick-q-btn" data-q="ليه الذكاء الاصطناعي بيهلوس؟">لماذا يهلوس؟</button>
+      <button type="button" class="quick-q-btn" data-q="إزاي أتأكد من صحة المعلومة؟">كيف أتحقق؟</button>
+      <button type="button" class="quick-q-btn" data-q="اشرح مثال ابن الهيثم">مثال ابن الهيثم</button>
+    </div>
+
+    <form id="aiChatForm" class="ai-chat-form">
+      <input
+        type="text"
+        id="aiChatInput"
+        placeholder="اكتب سؤالك هنا..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="ai-send-btn" aria-label="إرسال">إرسال</button>
+    </form>
+  </aside>
 
   <script src="./script.js"></script>
 </body>
