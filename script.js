@@ -202,4 +202,36 @@ if (checkQuizBtn && quizResult) {
   });
 }
 
+async function initVisitorCounter() {
+  const countEl = document.getElementById("visitorCountValue");
+  if (!countEl) return;
+
+  const namespace = "215meromemo-dev-student1-ai-project1";
+  const key = "visits";
+  const storageKey = `visited_${namespace}`;
+
+  try {
+    const alreadyCounted = sessionStorage.getItem(storageKey) === "1";
+    const endpoint = alreadyCounted
+      ? `https://api.counterapi.dev/v1/${namespace}/${key}`
+      : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
+
+    const res = await fetch(endpoint, { cache: "no-store" });
+    if (!res.ok) throw new Error("Counter response not ok");
+
+    const data = await res.json();
+    const total = typeof data.count === "number" ? data.count : null;
+
+    if (total !== null) {
+      sessionStorage.setItem(storageKey, "1");
+      countEl.textContent = total.toLocaleString("ar-EG");
+    } else {
+      countEl.textContent = "نشط";
+    }
+  } catch (err) {
+    countEl.textContent = "غير متاح مؤقتاً";
+  }
+}
+
 resetSimulation();
+initVisitorCounter();
