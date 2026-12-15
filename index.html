@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طالب ١ | كيف يولّد الذكاء الاصطناعي النصوص ولماذا يهلوس؟</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">المشروع الرابع • جزء الطالب (١)</span>
+    <h1>كيف تولّد أدوات الذكاء الاصطناعي النصوص؟ ولماذا تحدث "الهلوسة"؟</h1>
+    <p>
+      تجربة تفاعلية توضح آلية عمل النماذج اللغوية الكبيرة (LLMs) وأسباب ظهور المعلومات غير الدقيقة.
+    </p>
+    <div class="hero-actions">
+      <a href="#simulation" class="btn primary">جرّب محاكاة التوليد</a>
+      <a href="#hallucinations" class="btn secondary">اكتشف أسباب الهلوسة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="how-it-works">
+      <h2>١. كيف يولّد الذكاء الاصطناعي التوليدي النصوص؟</h2>
+      <p class="intro">
+        لا يبحث الذكاء الاصطناعي في "ذاكرة حقائق" ثابتة كالمحركات التقليدية، بل يعتمد على التنبؤ الإحصائي بالكلمة التالية بناءً على أنماط تعلّمها من مليارات النصوص.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">01</span>
+          <h3>تحليل السياق (Prompt)</h3>
+          <p>يُقسّم النموذج سؤالك إلى وحدات صغيرة تُسمى Tokens لفهم سياق الجملة.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">02</span>
+          <h3>حساب الاحتمالات</h3>
+          <p>يرشح آلاف الكلمات المحتملة لتكون الكلمة التالية، ويعطي لكل كلمة نسبة احتمال.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">03</span>
+          <h3>البناء المتسلسل</h3>
+          <p>يختار الكلمة الأنسب، ثم يكرر العملية كلمةً بعد كلمة حتى تكتمل الفقرة بسلاسة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card highlight-card" id="simulation">
+      <h2>٢. محاكاة تفاعلية: شاهد كيف يتوقع النموذج الكلمات!</h2>
+      <p class="intro">
+        اختر بداية جملة وشاهد كيف يبنيها الذكاء الاصطناعي كلمة بكلمة مع احتمالات كل خطوة:
+      </p>
+
+      <div class="prompt-buttons">
+        <button class="prompt-btn active" data-prompt="p1">مثال ١: جملة علمية</button>
+        <button class="prompt-btn" data-prompt="p2">مثال ٢: سبب الهلوسة</button>
+        <button class="prompt-btn" data-prompt="p3">مثال ٣: حقيقة قد تمتزج بتخمين</button>
+      </div>
+
+      <div class="sim-screen">
+        <div class="sim-label">النص المولّد:</div>
+        <div id="activePromptLabel" class="sim-label"></div>
+        <div id="generatedOutput" class="generated-output"></div>
+        <div id="probBox" class="prob-box"></div>
+      </div>
+
+      <div class="sim-controls">
+        <button id="nextTokenBtn" class="btn primary">توليد الكلمة التالية ⚡</button>
+        <button id="autoGenBtn" class="btn secondary">تشغيل تلقائي</button>
+        <button id="resetSimBtn" class="btn ghost">إعادة ضبط</button>
+      </div>
+    </section>
+
+    <section class="card" id="hallucinations">
+      <h2>٣. لماذا تحدث "الهلوسة"؟ (Hallucinations)</h2>
+      <p class="intro">
+        الهلوسة هي إنتاج الذكاء الاصطناعي لمعلومة خاطئة أو مصدر مختلق بصياغة واثقة ومقنعة. اضغط على كل سبب للتفاصيل:
+      </p>
+
+      <div class="accordion">
+        <div class="acc-item">
+          <button class="acc-header" type="button">
+            <span>١. التنبؤ الإحصائي لا التحقق من الواقع</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            النموذج مُدرّب على إكمال الأنماط اللغوية الأكثر احتمالاً، وليس التحقق من صحة المعلومة في الواقع.
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-header" type="button">
+            <span>٢. غموض السؤال أو نقص البيانات</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            عندما تطلب معلومة نادرة أو غير موجودة في بيانات تدريبه، يملأ النموذج الفراغ بتخمين يبدو منطقياً من حيث الشكل.
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-header" type="button">
+            <span>٣. غياب المصدر المباشر والتحقق</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            بدون ربط النموذج بمصادر موثوقة أو مراجعة بشرية، قد يدمج حقيقتين مختلفتين لينتج معلومة غير صحيحة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="detector">
+      <h2>٤. اختبر ملاحظتك: أين الهلوسة هنا؟</h2>
+      <p class="intro">
+        اقرأ النص التالي الذي ولّده ذكاء اصطناعي، ثم اضغط الزر لكشف الخطأ:
+      </p>
+
+      <div class="sample-ai-box">
+        "يُعد ابن الهيثم مؤسس علم البصريات الحديث، وقد ألّف كتاب المناظر عام 1021م، كما حصل على جائزة نوبل في الفيزياء تقديراً لأبحاثه في الضوء."
+      </div>
+
+      <button id="revealErrorBtn" class="btn warning" type="button">كشف الهلوسة في النص 🔍</button>
+
+      <div id="errorExplanation" class="error-box hidden">
+        <strong>تم كشف الهلوسة!</strong> الجزء الخاص بـ <em>"حصل على جائزة نوبل في الفيزياء"</em> مختلق تماماً؛ لأن جائزة نوبل تأسست عام 1901م، بينما عاش ابن الهيثم في القرن الحادي عشر الميلادي. النموذج ربط "إنجازات الفيزياء" تلقائياً بعبارة "جائزة نوبل" لأنها تتكرر معها كثيراً في النصوص!
+      </div>
+    </section>
+
+    <section class="card" id="quiz">
+      <h2>٥. اختبر فهمك السريع</h2>
+
+      <div class="quiz-q">
+        <p>السؤال ١: ما المبدأ الأساسي الذي يعتمد عليه النموذج اللغوي لتوليد الكلمات؟</p>
+        <button class="quiz-opt" type="button" data-correct="false">البحث في قاعدة بيانات ثابتة محفوظة حرفياً</button>
+        <button class="quiz-opt" type="button" data-correct="true">التنبؤ بالرمز/الكلمة الأكثر احتمالاً بناءً على السياق</button>
+        <button class="quiz-opt" type="button" data-correct="false">فهم المشاعر والنية البشرية بشكل مستقل</button>
+      </div>
+
+      <div class="quiz-q">
+        <p>السؤال ٢: لماذا قد يبدو كلام الذكاء الاصطناعي مقنعاً رغم وجود هلوسة؟</p>
+        <button class="quiz-opt" type="button" data-correct="false">لأنه يضع علامة تحذير بجانب كل معلومة خاطئة</button>
+        <button class="quiz-opt" type="button" data-correct="true">لأنه يصوغ الكلمات بلغة سليمة ومتماسكة إحصائياً</button>
+        <button class="quiz-opt" type="button" data-correct="false">لأنه لا يخطئ أبداً في الأسماء والتواريخ</button>
+      </div>
+
+      <button id="checkQuizBtn" class="btn primary" type="button">تحقق من إجاباتي</button>
+      <div id="quizResult" class="quiz-result"></div>
+    </section>
+  </main>
+
+  <footer>
+    إعداد: مروان أحمد • المشروع الرابع: التحقق من المعلومات في الأبحاث المدرسية
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
