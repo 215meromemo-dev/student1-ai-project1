@@ -202,35 +202,71 @@ if (checkQuizBtn && quizResult) {
   });
 }
 
+function fetchWithTimeout(url, timeoutMs = 4000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { cache: "no-store", signal: controller.signal })
+    .finally(() => clearTimeout(timer));
+}
+
+function updateLocalFallbackCounter(storageKey, localCountKey) {
+  const alreadyCounted = sessionStorage.getItem(storageKey) === "1";
+  let count = parseInt(localStorage.getItem(localCountKey) || "0", 10);
+  if (Number.isNaN(count) || count < 0) count = 0;
+
+  if (!alreadyCounted) {
+    count += 1;
+    localStorage.setItem(localCountKey, String(count));
+    sessionStorage.setItem(storageKey, "1");
+  }
+  return count;
+}
+
 async function initVisitorCounter() {
   const countEl = document.getElementById("visitorCountValue");
   if (!countEl) return;
 
   const namespace = "215meromemo-dev-student1-ai-project1";
   const key = "visits";
-  const storageKey = `visited_${namespace}`;
+  const sessionKey = `visited_${namespace}`;
+  const localCountKey = `local_visits_${namespace}`;
+  const alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
 
-  try {
-    const alreadyCounted = sessionStorage.getItem(storageKey) === "1";
-    const endpoint = alreadyCounted
-      ? `https://api.counterapi.dev/v1/${namespace}/${key}`
-      : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
-
-    const res = await fetch(endpoint, { cache: "no-store" });
-    if (!res.ok) throw new Error("Counter response not ok");
-
-    const data = await res.json();
-    const total = typeof data.count === "number" ? data.count : null;
-
-    if (total !== null) {
-      sessionStorage.setItem(storageKey, "1");
-      countEl.textContent = total.toLocaleString("ar-EG");
-    } else {
-      countEl.textContent = "نشط";
+  const providers = [
+    async () => {
+      const url = alreadyCounted
+        ? `https://api.counterapi.dev/v1/${namespace}/${key}`
+        : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error("counterapi failed");
+      const data = await res.json();
+      if (typeof data.count !== "number") throw new Error("invalid count");
+      return data.count;
+    },
+    async () => {
+      const action = alreadyCounted ? "get" : "hit";
+      const url = `https://api.countapi.xyz/${action}/${namespace}/${key}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error("countapi failed");
+      const data = await res.json();
+      if (typeof data.value !== "number") throw new Error("invalid value");
+      return data.value;
     }
-  } catch (err) {
-    countEl.textContent = "غير متاح مؤقتاً";
+  ];
+
+  for (const provider of providers) {
+    try {
+      const total = await provider();
+      sessionStorage.setItem(sessionKey, "1");
+      countEl.textContent = total.toLocaleString("ar-EG");
+      return;
+    } catch (_) {
+      // جرّب المزود التالي
+    }
   }
+
+  const localTotal = updateLocalFallbackCounter(sessionKey, localCountKey);
+  countEl.textContent = `${localTotal.toLocaleString("ar-EG")} (محلي)`;
 }
 
 resetSimulation();
