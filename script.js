@@ -160,6 +160,7 @@ if (revealErrorBtn && errorExplanation) {
 
 const quizOptions = document.querySelectorAll(".quiz-opt");
 const checkQuizBtn = document.getElementById("checkQuizBtn");
+const resetQuizBtn = document.getElementById("resetQuizBtn");
 const quizResult = document.getElementById("quizResult");
 
 quizOptions.forEach((opt) => {
@@ -199,6 +200,15 @@ if (checkQuizBtn && quizResult) {
     });
 
     quizResult.textContent = `نتيجتك: ${score} من ${questions.length}`;
+  });
+}
+
+if (resetQuizBtn && quizResult) {
+  resetQuizBtn.addEventListener("click", () => {
+    quizOptions.forEach((o) => {
+      o.classList.remove("selected", "correct", "wrong");
+    });
+    quizResult.textContent = "";
   });
 }
 
@@ -269,5 +279,138 @@ async function initVisitorCounter() {
   countEl.textContent = `${localTotal.toLocaleString("ar-EG")} (محلي)`;
 }
 
+/* منطق المساعد الذكي التفاعلي */
+const aiKnowledgeBase = [
+  {
+    keywords: ["token", "توكن", "رمز", "وحدات", "تقسيم"],
+    answer: "الـ Token (الرمز) هو أصغر وحدة نصية يقسّم إليها الذكاء الاصطناعي كلامك ليفهمه؛ قد يكون كلمة كاملة أو جزءاً من كلمة أو علامة ترقيم. بعد تقسيم السؤال إلى Tokens يحسب النموذج احتمالات الرمز التالي."
+  },
+  {
+    keywords: ["هلوسة", "يهلوس", "يهلوسوا", "خطأ", "غلط", "تخمين", "مختلق"],
+    answer: "الهلوسة تحدث لأن الذكاء الاصطناعي مُدرَّب على توقّع الكلمة الأكثر سلاسة ومنطقية لغوياً، وليس التحقق من الحقيقة في الواقع. عندما تنقصه المعلومة أو يكون السؤال غامضاً، يملأ الفراغ بتخمين يبدو مقنعاً جداً!"
+  },
+  {
+    keywords: ["توليد", "يولد", "بيكتب", "كلمة", "احتمالات", "تنبؤ", "كيف يعمل", "ازاي بيشتغل"],
+    answer: "الذكاء الاصطناعي التوليدي لا ينسخ إجابة جاهزة من ذاكرة ثابتة، بل يبني الجملة كلمة بعد كلمة: يرشح آلاف الكلمات المحتملة ويعطي كل كلمة نسبة مئوية، ثم يختار الأنسب ويكرر الخطوة حتى تكتمل الفقرة."
+  },
+  {
+    keywords: ["ابن الهيثم", "نوبل", "مثال", "المناظر"],
+    answer: "في مثال ابن الهيثم، الذكاء الاصطناعي ذكر معلومة صحيحة (تأليف كتاب المناظر عام 1021م)، ثم أضاف هلوسة وهي حصوله على جائزة نوبل! السبب أن نوبل تأسست عام 1901م، لكن النموذج ربط كلمة 'الفيزياء' تلقائياً بـ 'جائزة نوبل' لكثرة تكرارهما معاً في النصوص."
+  },
+  {
+    keywords: ["اتحقق", "تحقق", "أتأكد", "اتاكد", "مصادر", "بحث", "موثوق"],
+    answer: "للتحقق من أي معلومة يكتبها الذكاء الاصطناعي في بحثك المدرسي: ١) راجع التواريخ والأرقام في مصادر رسمية أو موسوعات موثوقة. ٢) اطلب منه روابط أو أسماء كتب وتأكد من وجودها فعلاً. ٣) لا تعتمد على إجابة واحدة دون مراجعة بشرية."
+  },
+  {
+    keywords: ["محاكاة", "اللعبة", "تجربة", "الأحمر", "احمر"],
+    answer: "في قسم المحاكاة التفاعلية، كل شريحة تمثل كلمة يختارها النموذج مع نسب احتمالها. الشرائح الخضراء كلمات دقيقة مبنية على السياق، أما الشرائح الحمراء فتوضح اللحظة التي ينحرف فيها النموذج إلى تخمين غير موثق (هلوسة)."
+  },
+  {
+    keywords: ["اهلا", "أهلا", "سلام", "مرحبا", "ازيك", "عامل ايه"],
+    answer: "أهلاً بك يا صديقي! 😊 أنا هنا لمساعدتك في فهم كل جزء في هذا المشروع. اسألني عن التوكنز، أو أسباب الهلوسة، أو كيفية التحقق من المعلومات."
+  }
+];
+
+function getBotReply(userText) {
+  const clean = userText.toLowerCase().trim();
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const item of aiKnowledgeBase) {
+    let score = 0;
+    for (const kw of item.keywords) {
+      if (clean.includes(kw.toLowerCase())) {
+        score += 1;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = item.answer;
+    }
+  }
+
+  if (bestMatch) {
+    return bestMatch;
+  }
+
+  return "سؤال جميل! باختصار: الذكاء الاصطناعي يولّد النصوص بالتنبؤ الإحصائي بالكلمة التالية حسب السياق، وقد يقع في 'الهلوسة' إذا أعطى معلومة غير دقيقة بصياغة واثقة. جرّب تسألني عن (الـ Token، أسباب الهلوسة، مثال ابن الهيثم، أو طرق التحقق).";
+}
+
+function initAiAssistant() {
+  const toggleBtn = document.getElementById("aiChatToggle");
+  const chatWindow = document.getElementById("aiChatWindow");
+  const closeBtn = document.getElementById("aiChatClose");
+  const messagesBox = document.getElementById("aiChatMessages");
+  const chatForm = document.getElementById("aiChatForm");
+  const chatInput = document.getElementById("aiChatInput");
+  const quickBtns = document.querySelectorAll(".quick-q-btn");
+
+  if (!toggleBtn || !chatWindow || !messagesBox || !chatForm || !chatInput) return;
+
+  toggleBtn.addEventListener("click", () => {
+    chatWindow.classList.toggle("hidden");
+    if (!chatWindow.classList.contains("hidden")) {
+      chatInput.focus();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      chatWindow.classList.add("hidden");
+    });
+  }
+
+  function appendUserMessage(text) {
+    const div = document.createElement("div");
+    div.className = "chat-msg user";
+    div.textContent = text;
+    messagesBox.appendChild(div);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  function appendBotTypingReply(fullText) {
+    const div = document.createElement("div");
+    div.className = "chat-msg bot";
+    div.textContent = "...";
+    messagesBox.appendChild(div);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    let idx = 0;
+    setTimeout(() => {
+      div.textContent = "";
+      const interval = setInterval(() => {
+        div.textContent += fullText.charAt(idx);
+        idx++;
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+        if (idx >= fullText.length) {
+          clearInterval(interval);
+        }
+      }, 18);
+    }, 300);
+  }
+
+  function handleQuestion(questionText) {
+    const trimmed = questionText.trim();
+    if (!trimmed) return;
+    appendUserMessage(trimmed);
+    const reply = getBotReply(trimmed);
+    appendBotTypingReply(reply);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = chatInput.value;
+    chatInput.value = "";
+    handleQuestion(q);
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      handleQuestion(btn.dataset.q || btn.textContent);
+    });
+  });
+}
+
 resetSimulation();
 initVisitorCounter();
+initAiAssistant();
